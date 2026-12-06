@@ -137,7 +137,7 @@
       const quote = match[0].replace(/^[ \t，,；;|]+/u, '').trim();
       let value = match[1].trim();
       if (field === 'purchaseDate') value = absoluteDates(value)[0] ?? '';
-      if (field === 'amount') value = value.match(/(?:(?:CNY|RMB|人民币|¥|￥)[ \\t]*)?\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?[ \\t]*(?:元|CNY|RMB)?/u)?.[0].trim() ?? '';
+      if (field === 'amount') value = value.match(/(?:(?:CNY|RMB|人民币|¥|￥)[ \t]*)?\d+(?:,\d{3})*(?:\.\d{1,2})?[ \t]*(?:元|CNY|RMB)?/u)?.[0].trim() ?? '';
       if (!value || EMPTY_VALUE.test(value) || value.length > FACT_LIMITS.value || quote.length > FACT_LIMITS.quote) continue;
       return { field, value, quote, source: 'receipt' };
     }
