@@ -13,3 +13,105 @@
 </head>
 <body>
   <a class="skip-link" href="#materials">跳到材料输入</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="买后有据，资料工作台首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>买后有据<span class="brand-caption">消费凭证整理助手</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="text-button privacy-link" id="privacy-button" type="button">隐私说明</button>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button class="archive-button" id="archive-button" type="button" aria-haspopup="dialog">本机留档 <span id="archive-count" class="count">0</span></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="workspace-heading" aria-labelledby="page-title">
+      <div><p class="eyebrow">消费凭证整理助手</p><h1 id="page-title">资料工作台<span class="heading-dot" aria-hidden="true">.</span></h1><p class="workspace-description">整理购买材料，逐条核对，再保存一份售后沟通记录。</p></div>
+      <div class="mode-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="mode-label">正在读取整理模式…</span></div>
+    </section>
+
+    <ol class="workflow" aria-label="整理流程">
+      <li class="is-current" id="step-input" aria-current="step"><span class="step-number">01</span><span>输入材料</span></li>
+      <li id="step-facts"><span class="step-number">02</span><span>核验来源</span></li>
+      <li id="step-missing"><span class="step-number">03</span><span>补充缺项</span></li>
+      <li id="step-draft"><span class="step-number">04</span><span>确认草稿</span></li>
+      <li id="step-save"><span class="step-number">05</span><span>本机留档</span></li>
+    </ol>
+
+    <div class="service-banner" id="service-banner" role="status" hidden><span id="service-message"></span><button id="config-retry" class="text-button" type="button" hidden>重新连接</button></div>
+    <div class="workspace-grid">
+      <section class="materials-panel" id="materials" aria-labelledby="materials-title">
+        <div class="panel-heading"><div><p class="section-kicker">材料区</p><h2 id="materials-title">从原始凭证开始</h2></div><button class="text-button muted" id="clear-button" type="button" disabled>清空本次</button></div>
+        <p class="section-intro">填写购买凭证、问题和诉求 3 项必填内容，商家条款可稍后补充。</p>
+        <div class="input-guide"><strong>先准备文字，再开始整理</strong><p>从订单、收据或聊天记录中复制相关原文；图片和 PDF 请先自行转成文字。粘贴前遮盖无关个人信息。</p><p id="mode-help">正在读取整理方式，输入内容不会自动发送。</p></div>
+        <form id="analyze-form" autocomplete="off">
+          <div class="form-field">
+            <div class="field-heading"><label for="receipt-text">购买凭证<span class="required-text">必填</span></label><span class="field-count" id="receipt-count">0 / 20,000</span></div>
+            <textarea id="receipt-text" name="receiptText" rows="6" maxlength="20000" placeholder="在这里粘贴购买凭证的相关原文…" aria-describedby="receipt-help receipt-format receipt-count" required spellcheck="false"></textarea>
+            <p class="field-help" id="receipt-help">保留商品、金额、购买日期等相关内容；无需完整订单号。</p>
+            <p class="field-format" id="receipt-format">只在原文确有对应信息时填写，如「商品：…」「商家：…」「实付金额：…」。请勿补造内容。</p>
+            <div id="source-context" class="source-context" hidden><p id="source-context-label" role="status"></p><button class="text-button" id="source-return" type="button">返回这条事实 <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="form-field">
+            <div class="field-heading"><label for="terms-text">商家页面 / 条款<span class="optional-text">选填</span></label><span class="field-count" id="terms-count">0 / 20,000</span></div>
+            <textarea id="terms-text" name="termsText" rows="4" maxlength="20000" placeholder="粘贴退换说明、保修条款或聊天承诺的原文…" aria-describedby="terms-help terms-count" spellcheck="false"></textarea>
+            <p class="field-help" id="terms-help">保留原话和适用条件。仅填写链接无法读取网页；没有相关条款可留空。</p>
+          </div>
+          <div class="situation-block">
+            <p class="section-kicker">说明你的情况与诉求</p>
+            <div class="form-field">
+              <div class="field-heading"><label for="situation">遇到了什么问题<span class="required-text">必填</span></label><span class="field-count" id="situation-count">0 / 2,000</span></div>
+              <textarea id="situation" name="situation" rows="3" maxlength="2000" placeholder="如：收到后发现左耳无声音，已联系商家，尚未收到处理方案…" aria-describedby="situation-help situation-count" required></textarea>
+              <p class="field-help" id="situation-help">按发生顺序写下问题、已沟通过的内容和当前进展。这里是你的陈述，不作为商家承诺。</p>
+            </div>
+            <div class="form-field">
+              <div class="field-heading"><label for="desired-outcome">希望如何解决<span class="required-text">必填</span></label><span class="field-count" id="outcome-count">0 / 1,000</span></div>
+              <textarea id="desired-outcome" name="desiredOutcome" rows="2" maxlength="1000" placeholder="如：希望了解换货流程，并确认寄回方式与运费安排…" aria-describedby="outcome-help outcome-count" required></textarea>
+              <p class="field-help" id="outcome-help">写清你希望商家回应或处理的事项，无需使用正式措辞。</p>
+            </div>
+          </div>
+          <div class="submission-area">
+            <p id="input-guidance" class="input-guidance" role="status">3 项必填内容待填写</p>
+            <label class="check-row ai-consent" id="ai-consent-row" hidden><input id="ai-consent" type="checkbox"><span id="ai-consent-label"></span></label>
+            <p class="submission-privacy" id="submission-privacy">只有点击提交按钮，原文才会发送到当前服务；服务端默认不保存原文。</p>
+            <div class="submit-actions"><button class="button button-primary" id="analyze-button" type="submit" aria-describedby="input-guidance submission-privacy" disabled><span id="analyze-label">提交材料并整理</span><span class="button-arrow" aria-hidden="true">↗</span><span class="spinner" aria-hidden="true" hidden></span></button><button class="text-button" id="cancel-button" type="button" hidden>取消整理</button></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <p class="scope-note">仅协助整理材料和沟通草稿，不判断法定权利、不计算售后期限，也不会联系商家。</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="review-panel" id="review" aria-labelledby="review-title">
+        <div class="panel-heading review-heading"><div><p class="section-kicker">核验区</p><h2 id="review-title">让每一条事实有出处</h2></div><span class="status-tag" id="review-status">等待材料</span></div>
+        <div id="empty-state" class="empty-state">
+          <div class="paper-illustration" aria-hidden="true"><div class="paper-topline"></div><div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-rule"></div><div class="paper-check">✓</div><div class="paper-line"></div><div class="paper-line short"></div><span class="paper-tab"></span></div>
+          <h3>提交后，在这里核对材料</h3>
+          <p>整理结果不会自动保存。你可以先核对、修改，<br>再决定是否留档或导出。</p>
+          <ol class="review-preview"><li><span aria-hidden="true">01</span><div><strong>对照事实与原文</strong><p>查看摘录、定位出处，逐条确认准确性。</p></div></li><li><span aria-hidden="true">02</span><div><strong>查看缺项，检查草稿</strong><p>缺项可补充后重新整理，也可随材料留档。</p></div></li><li><span aria-hidden="true">03</span><div><strong>确认隐私后保存</strong><p>保留在当前浏览器，沟通草稿由你自行发送。</p></div></li></ol>
+        </div>
+        <div id="loading-state" class="loading-state" role="status" hidden><span class="loading-orbit" aria-hidden="true"></span><h3 id="loading-title">正在整理已提交的材料…</h3><p>请稍候。事实与草稿仍需你核对确认。</p><div class="loading-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <div id="results" hidden>
+          <div class="result-origin" id="result-origin"></div>
+          <p id="result-notice" class="result-notice"></p>
+          <div class="stale-banner" id="stale-banner" role="status" hidden>材料已更新。请重新提交整理，再核验这份结果。</div>
+          <section class="result-section" aria-labelledby="facts-title"><div class="result-section-heading"><h3 id="facts-title"><span class="section-index">01</span>结构化事实</h3><span id="fact-progress" class="meta-text" aria-live="polite"></span></div><p class="review-help">摘录已与原文逐字匹配，仍请判断事实是否准确、条款是否适用，再逐条勾选。逐字匹配不代表内容真实或权益成立。</p><div id="facts-list" class="facts-list"></div></section>
+          <section class="result-section" aria-labelledby="missing-title"><div class="result-section-heading"><h3 id="missing-title"><span class="section-index">02</span>仍缺的材料</h3><span id="missing-count" class="meta-text"></span></div><ul id="missing-list" class="missing-list"></ul><p class="review-help" id="missing-help">可返回材料区补充后重新整理，也可将缺项一并留档；缺项不会被自动补成事实。</p></section>
+          <section class="result-section draft-section" aria-labelledby="draft-title"><div class="result-section-heading"><h3 id="draft-title"><span class="section-index">03</span>沟通草稿</h3><span class="meta-text">可编辑 · 需自行发送</span></div><label class="sr-only" for="draft-message">核对并编辑沟通草稿</label><textarea id="draft-message" rows="8" maxlength="20000" aria-describedby="draft-help" spellcheck="false"></textarea><p class="field-help" id="draft-help">请核对事实与语气。编辑后需要再次确认草稿。</p><label class="check-row draft-confirm"><input id="draft-confirm" type="checkbox"><span>我已核对草稿，确认它准确表达了我的情况与诉求。</span></label></section>
+          <div class="record-actions"><div class="review-checklist" aria-label="保存前的核对进度"><span id="check-facts">事实待核对</span><span id="check-draft">草稿待确认</span></div><div class="save-status-line"><span class="small-status-dot" aria-hidden="true"></span><p id="save-guidance" role="status">先逐条核对事实，再确认沟通草稿。</p></div><button class="button button-primary" id="save-button" type="button" disabled>确认后保存到本机<span aria-hidden="true">↓</span></button><div class="export-actions"><span>导出为</span><button class="export-button" id="export-json" type="button" disabled>JSON <span aria-hidden="true">↗</span></button><button class="export-button" id="export-markdown" type="button" disabled>Markdown <span aria-hidden="true">↗</span></button><button id="delete-current" class="text-button danger-text" type="button" hidden>删除此留档</button></div><p class="storage-note" id="storage-note">经你确认后存入此浏览器的 IndexedDB，不会同步到其他设备。</p></div>
+        </div>
+      </section>
+    </div>
+    <footer class="page-footer"><span class="footer-brand">买后有据</span><p>你提供材料，你核对事实，你决定下一步。</p><span>本机留档，不等于已发送商家</span></footer>
+  </main>
+
+  <dialog id="privacy-dialog" class="modal privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-heading"><p class="section-kicker">材料与隐私</p><button class="close-button" type="button" data-close-dialog aria-label="关闭隐私说明">×</button></div><h2 id="privacy-title">发送与保存，都由你确认</h2><div class="privacy-sections"><section><h3>提交分析时</h3><p>输入时不会自动发送。点击「提交材料并整理」才会将所填材料发送到当前服务；服务端默认不保存原文。</p><p id="privacy-mode-detail">正在读取当前服务配置。</p></section><section><h3>留档或导出前</h3><p>请先遮盖与本次问题无关的姓名、手机号、地址、订单号等信息。留档包含原文、结果与草稿，只有核对并明确确认后才会保存到此浏览器。</p></section><section><h3>保留与删除</h3><p>留档使用此浏览器的 IndexedDB，任何使用同一浏览器的人都可能查看。你可以逐份删除；清除浏览器网站数据也会移除留档。下载的导出文件需由你自行保管与删除。</p></section></div><button type="button" class="button button-primary" data-close-dialog>我知道了</button></dialog>
+
+  <dialog id="archive-dialog" class="modal archive-dialog" aria-labelledby="archive-title"><div class="dialog-heading"><p class="section-kicker">只在当前浏览器</p><button class="close-button" type="button" data-close-dialog aria-label="关闭本机留档">×</button></div><h2 id="archive-title">本机留档<span id="archive-total" class="heading-count">0</span></h2><p class="dialog-intro">打开可继续核对或导出；删除后无法从这里恢复。</p><div id="archive-list" class="archive-list"></div><p class="archive-footnote">本机留档不会自动同步。请妥善保管导出的文件。</p></dialog>
+
+  <dialog id="action-dialog" class="modal action-dialog" aria-labelledby="action-title" aria-describedby="action-description"><p class="section-kicker" id="action-kicker">请你确认</p><h2 id="action-title"></h2><p class="dialog-intro" id="action-description"></p><dl class="action-summary" id="action-summary" hidden></dl><label class="check-row privacy-confirm-row" id="privacy-confirm-row"><input id="privacy-confirm" type="checkbox"><span>我已检查并遮盖与本次问题无关的姓名、手机号、地址、订单号等隐私。</span></label><div class="dialog-actions"><button class="button button-secondary" id="action-cancel" type="button" autofocus>返回检查</button><button class="button button-primary" id="action-confirm" type="button" disabled>确认</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript-note">此工作台需要启用 JavaScript 才能提交分析、核对与本机留档。当前不会发送材料。</div></noscript>
+</body>
+</html>
